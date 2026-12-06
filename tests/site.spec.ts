@@ -46,3 +46,19 @@ test("mobile navigation and page width", async ({ browser }) => {
   ).toBeTruthy();
   await context.close();
 });
+test('commission links preselect service and email draft is explicit', async({page})=>{
+ await page.goto(base+'commissions/');
+ await page.getByRole('link',{name:'Ask about vocals'}).click();
+ await expect(page.getByLabel('What do you need?')).toHaveValue('Vocals');
+ await page.getByLabel('Your name').fill('Test visitor');
+ await page.getByLabel('Your idea').fill('A vocal feature for my next song.');
+ await expect(page.getByRole('button',{name:'Open email draft'})).toBeVisible();
+ await expect(page.getByText('Opens your email app. Nothing is sent until you send it.')).toBeVisible();
+});
+test('responsive cover images load and no em dashes in rendered text',async({page})=>{
+ await page.route('https://api.rss2json.com/**',r=>r.abort());
+ await page.goto(base);await page.locator('.covers').scrollIntoViewIfNeeded();
+ const image=page.locator('.cover img').first();await expect(image).toHaveAttribute('srcset',/1200w/);
+ await expect.poll(()=>image.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBeTruthy();
+ expect(await page.locator('body').innerText()).not.toContain('\u2014');
+});

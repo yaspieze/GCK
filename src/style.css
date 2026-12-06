@@ -1868,3 +1868,235 @@ footer > a {
     font-size: 16px;
   }
 }
+/* Quieter surfaces, clearer hierarchy and practical finishing details. */
+:root {
+  --accent: #e0b7ff;
+  --muted: #cbb7d8;
+}
+.page > .latest {
+  background: #291439;
+}
+.page > .latest .section-title {
+  padding-block: 25px;
+}
+.page > .latest .section-title > a {
+  background: none;
+  padding-right: 0;
+}
+.latest .section-title h1 {
+  font-size: 40px;
+}
+.page-title p {
+  max-width: 650px;
+}
+.music-tools {
+  flex-wrap: wrap;
+}
+.search-box {
+  min-width: 220px;
+}
+.clear-search {
+  background: transparent;
+  color: #d6aae9;
+  border: 0;
+  font-size: 15px;
+  padding: 10px;
+}
+.result-count {
+  margin-left: auto;
+}
+.search-box input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+.song-listen {
+  background: none;
+  color: #d9a6f6;
+}
+.song-listen:hover {
+  background: #3a204b;
+}
+.song:focus-within {
+  background: #362047;
+}
+.service-link {
+  display: block;
+  margin-top: auto;
+  padding-top: 18px;
+  color: #dcaff9;
+  font-family: Rocket, sans-serif;
+  font-size: 16px;
+}
+.rates article p {
+  margin-bottom: 21px;
+}
+.rates article {
+  background: #251631;
+}
+.enquiry {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 45px;
+  background: #21132d;
+  border-radius: 25px;
+  padding: 34px;
+  margin: 30px 0;
+}
+.enquiry h2 {
+  font-size: 31px;
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+.enquiry p {
+  font-size: 20px;
+  max-width: 260px;
+}
+.enquiry-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 23px 18px;
+}
+.enquiry label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: Rocket, sans-serif;
+  font-size: 17px;
+  color: #e9cef9;
+  min-width: 0;
+}
+.enquiry input,
+.enquiry select,
+.enquiry textarea {
+  width: 100%;
+  font-family: Olive, sans-serif;
+  font-size: 19px;
+  color: #fff1ff;
+  background: #34213f;
+  padding: 13px 15px;
+  border: 0;
+  border-radius: 12px;
+  line-height: 1.5;
+  min-width: 0;
+}
+.enquiry textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+.enquiry input::placeholder,
+.enquiry textarea::placeholder {
+  color: #b7a0c6;
+}
+.enquiry input:focus-visible,
+.enquiry textarea:focus-visible,
+.enquiry select:focus-visible {
+  outline: 2px solid #dba1ff;
+  outline-offset: 3px;
+}
+.message-field,
+.draft-action {
+  grid-column: 1/-1;
+}
+.draft-action {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.draft-action .button {
+  border: 0;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.draft-action small {
+  font-size: 16px;
+  color: #bda5cc;
+  line-height: 1.5;
+}
+.enquiry select {
+  cursor: pointer;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-size: 17px;
+  color: #c7a0df;
+}
+.footer-links a:hover {
+  color: #f3ddff;
+}
+.email {
+  font-size: clamp(22px, 3.5vw, 41px);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .service-link:hover {
+    color: #f4dbff;
+  }
+  .button:active {
+    transform: translateY(0);
+  }
+}
+@media (max-width: 900px) {
+  .enquiry {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .enquiry p {
+    max-width: none;
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 680px) {
+  .latest .section-title h1 {
+    font-size: 30px;
+  }
+  .page > .latest .section-title {
+    padding-block: 20px;
+  }
+  .enquiry {
+    padding: 25px;
+    border-radius: 22px;
+    margin-top: 25px;
+  }
+  .enquiry h2 {
+    font-size: 28px;
+  }
+  .enquiry-fields {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .draft-action {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .draft-action small {
+    font-size: 15px;
+  }
+  .enquiry p {
+    font-size: 19px;
+  }
+  .enquiry input,
+  .enquiry select,
+  .enquiry textarea {
+    font-size: 18px;
+  }
+  .service-link {
+    font-size: 16px;
+  }
+  .clear-search {
+    order: 3;
+    padding-left: 0;
+    width: 100%;
+    text-align: left;
+  }
+  .footer-links {
+    gap: 22px;
+    font-size: 16px;
+  }
+  .result-count {
+    font-size: 12px;
+  }
+  .cover-caption h3 {
+    font-size: 20px;
+  }
+}

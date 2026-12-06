@@ -7,6 +7,7 @@ import {
   Routes,
   Route,
   useLocation,
+  useSearchParams,
 } from "react-router-dom";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
@@ -208,7 +209,17 @@ function Home() {
           {covers.map(([title, img, id]) => (
             <Link key={id} to={`/music/#${id}`} className="cover">
               <img
-                src={asset(`covers/${img}`)}
+                src={asset(`covers/${img.replace(".png", "")}-720.webp`)}
+                srcSet={[400, 720, 1200]
+                  .map(
+                    (w) =>
+                      `${asset(`covers/${img.replace(".png", "")}-${w}.webp`)} ${w}w`,
+                  )
+                  .join(", ")}
+                sizes="(max-width:680px) 46vw, (max-width:1200px) 30vw, 365px"
+                width="1200"
+                height="1200"
+                decoding="async"
                 alt={`${title} cover`}
                 loading="lazy"
               />
@@ -244,10 +255,11 @@ function Home() {
 }
 function Music() {
   const [query, setQuery] = useState("");
+  const tokens = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const filtered = songs.filter((song) =>
-    (song.title + " " + song.credit)
-      .toLowerCase()
-      .includes(query.toLowerCase()),
+    tokens.every((token) =>
+      (song.title + " " + song.credit).toLocaleLowerCase().includes(token),
+    ),
   );
   return (
     <>
@@ -266,8 +278,13 @@ function Music() {
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
+        {query && (
+          <button className="clear-search" onClick={() => setQuery("")}>
+            Clear search
+          </button>
+        )}
         <span className="result-count" role="status">
-          {filtered.length} songs
+          {filtered.length} {filtered.length === 1 ? "song" : "songs"}
         </span>
       </div>
       <div className="song-list">
@@ -326,6 +343,12 @@ function Commissions() {
             <h2>{title}</h2>
             <span className="price">{price}</span>
             <p>{text}</p>
+            <Link
+              className="service-link"
+              to={`/contact/?service=${encodeURIComponent(title)}`}
+            >
+              Ask about {title.toLowerCase()} ↗
+            </Link>
           </article>
         ))}
       </div>
@@ -353,6 +376,67 @@ function Streaming() {
     </nav>
   );
 }
+function EnquiryDraft() {
+  const [params] = useSearchParams();
+  const [service, setService] = useState(
+    params.get("service") || "General enquiry",
+  );
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+  const openDraft = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const body = `Hi GlitchecalKatt,\n\n${message.trim()}\n\n${name.trim()}`;
+    window.location.href = `mailto:twisttekno@gmail.com?subject=${encodeURIComponent(service)}&body=${encodeURIComponent(body)}`;
+  };
+  return (
+    <form className="enquiry" onSubmit={openDraft}>
+      <div>
+        <h2>Tell me about it</h2>
+        <p>A rough idea is enough to get started.</p>
+      </div>
+      <div className="enquiry-fields">
+        <label>
+          Your name
+          <input
+            required
+            autoComplete="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="What should I call you?"
+            maxLength={120}
+          />
+        </label>
+        <label>
+          What do you need?
+          <select value={service} onChange={(e) => setService(e.target.value)}>
+            {["General enquiry", ...rates.map((r) => r[0])].map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+        <label className="message-field">
+          Your idea
+          <textarea
+            required
+            rows={5}
+            maxLength={4000}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="The project, the sound you’re after, and any timing or budget you have in mind."
+          />
+        </label>
+        <div className="draft-action">
+          <button className="button" type="submit">
+            Open email draft ↗
+          </button>
+          <small>
+            Opens your email app. Nothing is sent until you send it.
+          </small>
+        </div>
+      </div>
+    </form>
+  );
+}
 function Contact() {
   const [copyStatus, setCopyStatus] = useState("");
   const copy = async () => {
@@ -375,6 +459,7 @@ function Contact() {
       <a className="email" href="mailto:twisttekno@gmail.com">
         twisttekno@gmail.com ↗
       </a>
+      <EnquiryDraft />
       <div className="contact-grid">
         <article>
           <h2>Discord</h2>
@@ -428,11 +513,22 @@ function App() {
       </a>
       <Motion />
       <Link className="banner" to="/" aria-label="GlitchecalKatt home">
-        <img
-          src={asset("header.png")}
-          alt="GlitchecalKatt"
-          fetchPriority="high"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={[768, 1440, 1920]
+              .map((w) => `${asset(`header-${w}.webp`)} ${w}w`)
+              .join(", ")}
+            sizes="100vw"
+          />
+          <img
+            src={asset("header.png")}
+            alt="GlitchecalKatt"
+            fetchPriority="high"
+            width="1920"
+            height="387"
+          />
+        </picture>
       </Link>
       <header>
         <nav className="nav wrap" aria-label="Main navigation">
@@ -492,7 +588,11 @@ function App() {
           </Link>
           <p>© {new Date().getFullYear()} GlitchecalKatt</p>
         </div>
-        <a href="mailto:twisttekno@gmail.com">Get in touch ↗</a>
+        <nav className="footer-links" aria-label="Footer">
+          <Link to="/music/">Music</Link>
+          <Link to="/commissions/">Work with me</Link>
+          <Link to="/contact/">Contact ↗</Link>
+        </nav>
       </footer>
     </>
   );
