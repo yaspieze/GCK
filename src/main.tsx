@@ -51,6 +51,61 @@ function Motion() {
   return null;
 }
 type Video = { id: string; title: string; image: string; published: number };
+function probeThumbnail(src: string, minimumWidth: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const image = new Image();
+    let settled = false;
+    const done = (result: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      image.onload = image.onerror = null;
+      resolve(result);
+    };
+    const timer = setTimeout(() => done(false), 4000);
+    image.onload = () => done(image.naturalWidth >= minimumWidth);
+    image.onerror = () => done(false);
+    image.src = src;
+  });
+}
+function VideoThumbnail({ video }: { video: Video }) {
+  const [source, setSource] = useState(asset("latest-song.jpg"));
+  useEffect(() => {
+    let cancelled = false;
+    const upgrade = async () => {
+      // Missing YouTube sizes may return a 120px placeholder with HTTP 200.
+      for (const [name, width] of [
+        ["maxresdefault", 1280],
+        ["sddefault", 640],
+        ["hqdefault", 480],
+      ] as const) {
+        const url = `https://i.ytimg.com/vi/${video.id}/${name}.jpg`;
+        const valid = await probeThumbnail(url, width);
+        if (cancelled) return;
+        if (valid) {
+          setSource(url);
+          return;
+        }
+      }
+      if (!cancelled) setSource(asset("latest-song.jpg"));
+    };
+    void upgrade();
+    return () => {
+      cancelled = true;
+    };
+  }, [video.id]);
+  return (
+    <img
+      src={source}
+      alt={video.title}
+      fetchPriority="high"
+      decoding="async"
+      width="1280"
+      height="720"
+      onError={() => setSource(asset("latest-song.jpg"))}
+    />
+  );
+}
 function Latest() {
   const [video, setVideo] = useState<Video>({
     id: "ZtXKeUXGTCs",
@@ -129,14 +184,7 @@ function Latest() {
         href={`https://www.youtube.com/watch?v=${video.id}`}
         aria-label={`Watch ${video.title}`}
       >
-        <img
-          src={video.image}
-          alt={video.title}
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = asset("latest-song.jpg");
-          }}
-        />
+        <VideoThumbnail video={video} />
       </a>
     </section>
   );

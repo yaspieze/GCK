@@ -1356,3 +1356,70 @@ footer p {
 .result-count {
   font-size: 12px;
 }
+/* Integrate the supplied static banner rather than framing it as a rectangle. */
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #110a18;
+  line-height: 0;
+}
+.banner img {
+  position: relative;
+  z-index: 0;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 53%,
+    rgba(0, 0, 0, 0.88) 72%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 53%,
+    rgba(0, 0, 0, 0.88) 72%,
+    transparent 100%
+  );
+}
+.banner:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(17, 10, 24, 0.15),
+    transparent 15%,
+    transparent 85%,
+    rgba(17, 10, 24, 0.15)
+  );
+  z-index: 1;
+}
+.latest-image img {
+  image-rendering: auto;
+  backface-visibility: hidden;
+}
+/* Soft main-content entrance on each page, without moving the banner. */
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: content-fade 0.8s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  }
+  @keyframes content-fade {
+    0% {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
