@@ -1,1 +1,78 @@
-[{"title": "Drones Of The Damned", "credit": "With TripleDakury & Zenotroid", "id": ""}, {"title": "REJECTED", "credit": "", "id": ""}, {"title": "Worthless Lives", "credit": "", "id": ""}, {"title": "Wrath Of J", "credit": "With Nora Nerdcore", "id": ""}, {"title": "Cynful Finale", "credit": "With TripleDakury, Vinxian, Sye Sanesaki & Zenotroid", "id": ""}, {"title": "Dreamwalker", "credit": "", "id": ""}, {"title": "Best Of Friends!", "credit": "", "id": ""}, {"title": "PARASITIC", "credit": "With King Bakuyo Pro, Sye Sanesaki & Zenotroid", "id": ""}, {"title": "MADNESS", "credit": "", "id": "madness"}, {"title": "Ruthless", "credit": "", "id": "ruthless"}, {"title": "Meet Your Demise", "credit": "", "id": ""}, {"title": "REMNANTS OF MY DESIGN", "credit": "With Sye Sanesaki", "id": ""}, {"title": "Hard Struggles", "credit": "With ꌗꀤꋪꍟꈤ & TripleDakury", "id": ""}, {"title": "YOU WILL PAY", "credit": "", "id": ""}, {"title": "Nomore True Smiles", "credit": "", "id": ""}, {"title": "Sublime", "credit": "With EXOR 3X & TripleDakury", "id": ""}, {"title": "Run Away", "credit": "", "id": ""}, {"title": "I Need A Witness", "credit": "", "id": ""}, {"title": "Emulation", "credit": "With HammerHead Music", "id": ""}, {"title": "Built For This", "credit": "", "id": ""}, {"title": "Give Up Your Soul", "credit": "", "id": ""}, {"title": "Down Underground", "credit": "", "id": ""}, {"title": "Join Us For A Bite ( GlitchecalKatt Remix)", "credit": "", "id": "join-us-for-a-bite"}, {"title": "Tangled", "credit": "", "id": ""}, {"title": "G.L.a.D.O.S.", "credit": "With Sye Sanesaki", "id": ""}, {"title": "RADIO SHOW", "credit": "With HammerHead Music", "id": ""}, {"title": "The Other Side (Cover)", "credit": "With HPKritical", "id": ""}, {"title": "Absolute Catastrophe", "credit": "With XandeRSingsss & Sye Sanesaki", "id": ""}, {"title": "Rainbow Factory ( GlitchecalKatt Remake)", "credit": "", "id": ""}, {"title": "Gypsy Bard (Male Version)", "credit": "", "id": ""}, {"title": "Hivemind", "credit": "", "id": ""}, {"title": "Twisted Venture", "credit": "", "id": ""}, {"title": "Eternity In Here", "credit": "With Ghostlike & King Bakuyo Pro", "id": ""}, {"title": "To Be Nothing", "credit": "With Scrimzy, Sye Sanesaki & Zenotroid", "id": ""}, {"title": "Thread of Fate", "credit": "", "id": ""}, {"title": "Inky Paradise", "credit": "", "id": ""}, {"title": "They’re Watching", "credit": "", "id": ""}, {"title": "Nine To Fiver", "credit": "With Flippy Boi & Phidel", "id": ""}, {"title": "One Shake Away", "credit": "", "id": ""}, {"title": "Welcome To Your Reality", "credit": "", "id": ""}]
+[
+  {
+    "title": "Drones Of The Damned",
+    "credit": "With TripleDakury & Zenotroid",
+    "id": ""
+  },
+  { "title": "REJECTED", "credit": "", "id": "" },
+  { "title": "Worthless Lives", "credit": "", "id": "" },
+  { "title": "Wrath Of J", "credit": "With Nora Nerdcore", "id": "" },
+  {
+    "title": "Cynful Finale",
+    "credit": "With TripleDakury, Vinxian, Sye Sanesaki & Zenotroid",
+    "id": ""
+  },
+  { "title": "Dreamwalker", "credit": "", "id": "" },
+  { "title": "Best Of Friends!", "credit": "", "id": "" },
+  {
+    "title": "PARASITIC",
+    "credit": "With King Bakuyo Pro, Sye Sanesaki & Zenotroid",
+    "id": ""
+  },
+  { "title": "MADNESS", "credit": "", "id": "madness" },
+  { "title": "Ruthless", "credit": "", "id": "ruthless" },
+  { "title": "Meet Your Demise", "credit": "", "id": "" },
+  { "title": "REMNANTS OF MY DESIGN", "credit": "With Sye Sanesaki", "id": "" },
+  {
+    "title": "Hard Struggles",
+    "credit": "With ꌗꀤꋪꍟꈤ & TripleDakury",
+    "id": ""
+  },
+  { "title": "YOU WILL PAY", "credit": "", "id": "" },
+  { "title": "Nomore True Smiles", "credit": "", "id": "" },
+  { "title": "Sublime", "credit": "With EXOR 3X & TripleDakury", "id": "" },
+  { "title": "Run Away", "credit": "", "id": "" },
+  { "title": "I Need A Witness", "credit": "", "id": "" },
+  { "title": "Emulation", "credit": "With HammerHead Music", "id": "" },
+  { "title": "Built For This", "credit": "", "id": "" },
+  { "title": "Give Up Your Soul", "credit": "", "id": "" },
+  { "title": "Down Underground", "credit": "", "id": "" },
+  {
+    "title": "Join Us For A Bite ( GlitchecalKatt Remix)",
+    "credit": "",
+    "id": "join-us-for-a-bite"
+  },
+  { "title": "Tangled", "credit": "", "id": "" },
+  { "title": "G.L.a.D.O.S.", "credit": "With Sye Sanesaki", "id": "" },
+  { "title": "RADIO SHOW", "credit": "With HammerHead Music", "id": "" },
+  { "title": "The Other Side (Cover)", "credit": "With HPKritical", "id": "" },
+  {
+    "title": "Absolute Catastrophe",
+    "credit": "With XandeRSingsss & Sye Sanesaki",
+    "id": ""
+  },
+  {
+    "title": "Rainbow Factory ( GlitchecalKatt Remake)",
+    "credit": "",
+    "id": ""
+  },
+  { "title": "Gypsy Bard (Male Version)", "credit": "", "id": "" },
+  { "title": "Hivemind", "credit": "", "id": "" },
+  { "title": "Twisted Venture", "credit": "", "id": "" },
+  {
+    "title": "Eternity In Here",
+    "credit": "With Ghostlike & King Bakuyo Pro",
+    "id": ""
+  },
+  {
+    "title": "To Be Nothing",
+    "credit": "With Scrimzy, Sye Sanesaki & Zenotroid",
+    "id": ""
+  },
+  { "title": "Thread of Fate", "credit": "", "id": "" },
+  { "title": "Inky Paradise", "credit": "", "id": "" },
+  { "title": "They’re Watching", "credit": "", "id": "" },
+  { "title": "Nine To Fiver", "credit": "With Flippy Boi & Phidel", "id": "" },
+  { "title": "One Shake Away", "credit": "", "id": "" },
+  { "title": "Welcome To Your Reality", "credit": "", "id": "" }
+]
