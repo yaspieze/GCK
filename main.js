@@ -1,33 +1,26 @@
-// GlitchecalKatt — shared behaviour: reveal, music filter, lightbox
+// Small progressive enhancements; content stays visible without JavaScript.
 document.addEventListener('DOMContentLoaded', () => {
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // music filters
-  const btns = document.querySelectorAll('.filters button');
-  const songs = document.querySelectorAll('[data-cat]');
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.classList.remove('on')); b.classList.add('on');
-    const f = b.dataset.filter;
-    songs.forEach(s => {
-      const show = f === 'all' || s.dataset.cat.split(' ').includes(f);
-      s.style.display = show ? '' : 'none';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const items = document.querySelectorAll('.section-heading, .release, .side-pages a, .pagehead, .song, .card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
     });
-  }));
-
-  // lightbox
-  const lb = document.getElementById('lightbox');
-  if (lb) {
-    const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
-    document.querySelectorAll('.gitem').forEach(g => g.addEventListener('click', () => {
-      const im = g.querySelector('img');
-      img.src = im.src; img.alt = im.alt;
-      cap.textContent = g.querySelector('.cap h3').textContent + ' — ' + g.querySelector('.cap p').textContent;
-      lb.classList.add('open');
-    }));
-    lb.addEventListener('click', () => lb.classList.remove('open'));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
-  }
+  }, { threshold: 0.04 });
+  document.documentElement.classList.add('motion-ready');
+  items.forEach((item, i) => {
+    item.classList.add('enter');
+    item.style.setProperty('--delay', `${(i % 3) * 45}ms`);
+    observer.observe(item);
+  });
+  // Never leave content hidden after a jump to a song.
+  const revealHash = () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) { target.classList.add('visible'); observer.unobserve(target); }
+  };
+  revealHash();
+  window.addEventListener('hashchange', revealHash);
 });

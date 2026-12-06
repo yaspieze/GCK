@@ -443,3 +443,19 @@ section.block{padding-top:45px;padding-bottom:48px}.section-heading{margin-botto
 footer{padding-top:30px;padding-bottom:36px}.fmail{margin:0 0 10px;font-size:17px}.copy{margin:0;color:#ae98bf;font-size:14px}
 @media(max-width:780px){.wrap{padding-left:24px;padding-right:24px}.nav{gap:10px}.navlinks{gap:3px}.home-archive{padding:28px!important}.artist-note{grid-template-columns:110px 1fr;gap:24px}.artist-note>img{width:110px;height:110px}.side-pages{flex-direction:column}.side-pages a{flex:auto}}
 @media(max-width:520px){.wrap{padding-left:20px;padding-right:20px}.nav{padding-top:14px;padding-bottom:14px;align-items:flex-start}.navlinks{gap:2px 4px}.navlinks a,.navlinks a.on,.navlinks a:hover{font-size:15px;padding:8px 10px}.platform-bar{gap:8px;padding-top:24px}.platform-bar a{font-size:15px;padding:9px 13px}.section-heading{flex-direction:row;align-items:center}.section-heading h2{font-size:32px}.section-heading>a{font-size:15px}.home-releases{gap:24px 15px}.release h3{font-size:20px}.home-archive{margin:8px 0 32px;padding:24px!important;border-radius:20px}.artist-note>img{width:76px;height:76px;margin-left:16px}.artist-note h2{font-size:27px}.artist-note p{font-size:18px}.side-pages{margin-top:24px}.side-pages a{padding:14px 16px}.song{padding:16px}.song h3{font-size:20px}.song .no{min-width:24px}.gal{gap:16px}.gitem .cap{padding:14px}.cap h3{font-size:19px}section.block{padding-top:32px;padding-bottom:38px}}
+/* Stroke-free surfaces. Focus rings remain for keyboard accessibility. */
+header,footer,section.block,.card,.card:hover,.song,.song:hover,.facts,.facts .fr,.gitem,.gitem:hover,.release,.release img,.pill,.btn,.home-button,.home-portrait,.home-portrait img,.artist-note img,.platform-bar,.filters button,.navlinks a,.tl .row,.tl .yr,.biglinks a,.tag,.eyebrow,.pagehead,#lightbox img,#lightbox .x{border:0!important;box-shadow:none!important;-webkit-text-stroke:0!important}
+.text-link,.fmail a{border:0!important}.home-archive{padding:0!important;background:none;margin:0 0 42px}.side-pages{margin-top:0}.side-pages a{max-width:400px}
+/* Native smooth scrolling, desktop pointer devices only. No scroll hijacking. */
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){html,html:focus-within{scroll-behavior:smooth!important;scroll-padding-top:24px}}
+@media(prefers-reduced-motion:no-preference){
+ .motion-ready .enter{opacity:0;transform:translateY(16px)}
+ .motion-ready .enter.visible{opacity:1;transform:translateY(0)}
+ .motion-ready .enter{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)!important;transition-delay:var(--delay,0ms)!important}
+ .navlinks a,.platform-bar a,.side-pages a,.pill{transition:background-color .18s ease,color .18s ease,transform .18s ease!important}
+ .release img{transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s ease!important}
+ .release{overflow:visible}.release img{transform-origin:center}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.release:hover img{transform:translateY(-5px) rotate(-.6deg);filter:brightness(1.07)}.platform-bar a:hover,.side-pages a:hover{transform:translateY(-2px)}}
+@media(max-width:1023px),(hover:none),(pointer:coarse){html{scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.enter{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
