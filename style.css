@@ -459,11 +459,21 @@ header,footer,section.block,.card,.card:hover,.song,.song:hover,.facts,.facts .f
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.release:hover img{transform:translateY(-5px) rotate(-.6deg);filter:brightness(1.07)}.platform-bar a:hover,.side-pages a:hover{transform:translateY(-2px)}}
 @media(max-width:1023px),(hover:none),(pointer:coarse){html{scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.enter{opacity:1!important;transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
-/* Latest video thumbnail */
-.latest-block{padding-top:38px;padding-bottom:10px;border-bottom:0!important}
-.latest-label{margin:0 0 14px!important;font-size:clamp(24px,3.2vw,32px);line-height:1.2;color:var(--ink)}
-.latest-thumb{display:block;width:100%;max-width:860px;border:0!important;border-radius:22px;overflow:hidden;background:#0d0812;line-height:0;box-shadow:none!important;outline:0}
-.latest-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:0!important;border-radius:0;box-shadow:none!important;background:#0d0812}
-.latest-thumb:focus-visible{outline:3px solid #d6a3ff;outline-offset:4px}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.latest-thumb{transition:transform .3s cubic-bezier(.2,.7,.2,1),filter .3s ease}.latest-thumb:hover{transform:translateY(-3px);filter:brightness(1.06)}}
-@media(max-width:520px){.latest-block{padding-top:28px}.latest-label{font-size:24px;margin-bottom:12px!important}.latest-thumb{border-radius:18px}}
+
+/* One heading, one linked YouTube thumbnail. Nothing over the artwork. */
+.platform-bar a{border:0!important;box-shadow:none!important}
+section.latest-song{padding-bottom:12px}
+.latest-song .section-heading{margin-bottom:22px}
+.latest-song h2.q{margin:0;line-height:1.2;font-size:40px}
+.latest-song-link{display:block;aspect-ratio:16/9;overflow:hidden;border:0;border-radius:20px;background:var(--bg2);box-shadow:none}
+.latest-song-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border:0;border-radius:0;box-shadow:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .latest-song-link img{transition:transform .4s cubic-bezier(.2,.7,.2,1),filter .3s ease!important}
+ .latest-song-link:hover img{transform:scale(1.015);filter:brightness(1.045)}
+}
+@media(max-width:520px){
+ section.latest-song{padding-bottom:8px}
+ .latest-song .section-heading{margin-bottom:18px}
+ .latest-song h2.q{font-size:32px}
+ .latest-song-link{border-radius:16px}
+}
