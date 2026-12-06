@@ -1423,6 +1423,103 @@ footer p {
     opacity: 1 !important;
   }
 }
+
+/* Final pass: latest-song frame, play affordance and mobile cover rows. */
+.latest .latest-image {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
+  background: #09060d;
+  border-radius: 0 0 26px 26px;
+}
+.latest .latest-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  transform: scale(1.001);
+}
+.latest .latest-image::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Ccircle cx='42' cy='42' r='42' fill='%23e2afff'/%3E%3Cpath d='M34 28 L60 42 L34 56Z' fill='%23190823'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: none;
+}
+.latest .latest-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 6, 13, 0);
+  transition: background-color 0.25s ease;
+  z-index: 1;
+}
+.latest .latest-image::after {
+  z-index: 2;
+}
+.latest .latest-image:hover::before,
+.latest .latest-image:focus-visible::before {
+  background: rgba(9, 6, 13, 0.28);
+}
+.latest .latest-image:hover::after,
+.latest .latest-image:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+.latest .latest-image:focus-visible {
+  outline: 3px solid #e2afff;
+  outline-offset: -3px;
+}
+@media (max-width: 680px) {
+  .covers {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .covers .cover {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 10px;
+    background: #1f122b;
+    border-radius: 18px;
+  }
+  .covers .cover img {
+    width: 92px;
+    height: 92px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 13px;
+  }
+  .covers .cover-caption {
+    padding: 0 6px 0 0;
+  }
+  .covers .cover-caption h3 {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .latest .latest-image::after,
+  .latest .latest-image::before {
+    transition: none;
+  }
+}
+
 /* Artist-led layout: bold type, generous spacing, fewer competing surfaces. */
 :root {
   --accent: #e8bdff;
