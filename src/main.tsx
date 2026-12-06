@@ -199,7 +199,7 @@ function Home() {
     <>
       <Latest />
       <Streaming />
-      <section>
+      <section className="home-music">
         <div className="section-title">
           <h2>Music</h2>
           <Link to="/music/">All songs →</Link>
@@ -228,8 +228,12 @@ function Home() {
           aria-hidden="true"
         />
         <div>
-          <h2>Have something in mind?</h2>
-          <p>Need vocals, lyrics or a track from scratch? Let’s talk.</p>
+          <h2>
+            Let’s make
+            <br />
+            something good.
+          </h2>
+          <p>Vocals, lyrics, production. Tell me what you’re working on.</p>
         </div>
         <Link className="button" to="/commissions/">
           Work with me ↗
@@ -462,7 +466,7 @@ function App() {
         key={loc.pathname}
         id="main-content"
         tabIndex={-1}
-        className="wrap page"
+        className={`wrap page ${loc.pathname === "/" ? "home-page" : ""}`}
       >
         <Routes>
           <Route path="/" element={<Home />} />

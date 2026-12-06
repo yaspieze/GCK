@@ -1423,3 +1423,351 @@ footer p {
     opacity: 1 !important;
   }
 }
+/* Artist-led layout: bold type, generous spacing, fewer competing surfaces. */
+:root {
+  --accent: #e8bdff;
+  --muted: #d0bdda;
+}
+.nav {
+  padding-bottom: 32px;
+}
+.nav .wordmark {
+  font-size: 33px;
+  letter-spacing: 0.02em;
+}
+.navlinks {
+  background: #24152f;
+  border-radius: 22px;
+  padding: 7px;
+}
+.navlinks a {
+  border-radius: 16px;
+  padding: 12px 20px;
+}
+.navlinks a.active {
+  background: #d097fa;
+  color: #210a30;
+}
+.latest {
+  background: #291437;
+  border-radius: 28px;
+}
+.latest .section-title {
+  padding: 26px 31px;
+}
+.latest .section-title h1 {
+  font-size: 43px;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  color: #f3d8ff;
+}
+.latest .section-title > a {
+  background: #422050;
+  padding: 10px 16px;
+  border-radius: 13px;
+  font-size: 16px;
+}
+.latest-image {
+  border-radius: 0 0 28px 28px;
+}
+.home-page > .streaming {
+  margin-top: 20px;
+  margin-bottom: 4px;
+  gap: 12px;
+}
+.home-page > .streaming a {
+  padding: 10px 17px;
+  color: #c8acd9;
+  font-size: 18px;
+}
+.home-page > .home-music {
+  padding-top: 44px;
+  padding-bottom: 38px;
+}
+.home-music .section-title {
+  margin-bottom: 27px;
+}
+.home-music .section-title h2 {
+  font-size: 49px;
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+}
+.home-music .section-title > a {
+  background: #291735;
+  border-radius: 13px;
+  padding: 12px 18px;
+  font-size: 17px;
+}
+.covers {
+  gap: 27px;
+}
+.cover img {
+  border-radius: 24px;
+}
+.cover-caption {
+  padding: 19px 2px 0;
+}
+.cover-caption h3 {
+  font-size: 25px;
+}
+.cover-caption > span {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  background: #35203f;
+  color: #e9c2ff;
+}
+.cover:hover .cover-caption > span {
+  background: #d097fa;
+  color: #210a30;
+}
+.home-page > .work-note {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 45px;
+  min-height: 265px;
+  padding: 43px 46px;
+  margin-top: 30px;
+  margin-bottom: 57px;
+  background: #ce9bf1;
+  color: #250c35;
+  border-radius: 28px;
+}
+.home-page > .work-note h2 {
+  font-size: clamp(34px, 4.5vw, 53px);
+  line-height: 1.12;
+  color: #250c35;
+  margin: 0 0 17px;
+}
+.home-page > .work-note p {
+  font-size: 21px;
+  line-height: 1.6;
+  color: #4a285d;
+  max-width: 510px;
+}
+.home-page > .work-note .button {
+  background: #2d123f;
+  color: #f3ddff;
+  font-size: 19px;
+  padding: 18px 25px;
+  align-self: center;
+}
+.home-page > .work-note .button:hover {
+  background: #4b2160;
+}
+.home-page .work-mascot {
+  width: 230px;
+  height: 210px;
+  right: 180px;
+  bottom: -66px;
+  opacity: 0.1;
+  filter: grayscale(1);
+}
+.page-title h1 {
+  color: #efd5ff;
+  letter-spacing: 0.02em;
+}
+.song {
+  background: #21132d;
+}
+.song:nth-child(even) {
+  background: #271633;
+}
+.song-listen {
+  background: #321b40;
+}
+.song-listen:hover {
+  background: #62317b;
+}
+.rates article {
+  background: #291736;
+}
+.rates .price {
+  color: #e6b5ff;
+}
+.email {
+  padding: 25px 30px;
+  border-radius: 23px;
+  background: #321943;
+}
+.contact-grid article {
+  background: #24152f;
+}
+.contact-grid article h2 {
+  font-size: 29px;
+}
+footer {
+  padding-top: 35px;
+  padding-bottom: 44px;
+}
+footer .wordmark {
+  font-size: 31px;
+}
+footer > a {
+  background: #281732;
+  padding: 13px 19px;
+  border-radius: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cover-caption > span {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.25s;
+  }
+  .cover:hover .cover-caption > span {
+    transform: rotate(-12deg);
+  }
+  .latest .section-title > a,
+  .home-music .section-title > a {
+    transition: background-color 0.2s;
+  }
+  .latest .section-title > a:hover,
+  .home-music .section-title > a:hover {
+    background: #58306b;
+  }
+}
+@media (max-width: 900px) {
+  .nav .wordmark {
+    font-size: 28px;
+  }
+  .navlinks a {
+    padding: 11px 14px;
+  }
+  .home-page > .work-note {
+    padding: 36px;
+    column-gap: 25px;
+  }
+  .home-page > .work-note h2 {
+    font-size: 41px;
+  }
+  .home-page > .work-note p {
+    font-size: 20px;
+  }
+  .home-page > .work-note .button {
+    padding: 16px 20px;
+    font-size: 17px;
+  }
+}
+@media (max-width: 680px) {
+  .nav {
+    padding-bottom: 23px;
+  }
+  .nav .wordmark {
+    font-size: 28px;
+  }
+  .navlinks {
+    background: none;
+    padding: 0;
+  }
+  .navlinks a {
+    border-radius: 13px;
+    padding: 12px 15px;
+  }
+  .latest {
+    border-radius: 22px;
+  }
+  .latest .section-title {
+    padding: 21px 20px;
+  }
+  .latest .section-title h1 {
+    font-size: 31px;
+  }
+  .latest .section-title > a {
+    padding: 9px 12px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+  .latest-image {
+    border-radius: 0 0 22px 22px;
+  }
+  .home-page > .streaming {
+    gap: 3px;
+    justify-content: space-between;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  .home-page > .streaming a {
+    font-size: 14px;
+    padding: 10px 7px;
+  }
+  .home-page > .home-music {
+    padding-top: 30px;
+    padding-bottom: 24px;
+  }
+  .home-music .section-title h2 {
+    font-size: 37px;
+  }
+  .home-music .section-title > a {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+  .home-music .section-title {
+    margin-bottom: 23px;
+  }
+  .covers {
+    gap: 23px 16px;
+  }
+  .cover img {
+    border-radius: 19px;
+  }
+  .cover-caption {
+    padding-top: 14px;
+    gap: 8px;
+  }
+  .cover-caption h3 {
+    font-size: 20px;
+  }
+  .cover-caption > span {
+    width: 27px;
+    height: 27px;
+    font-size: 16px;
+  }
+  .cover:last-child {
+    grid-template-columns: 105px 1fr;
+    gap: 19px;
+  }
+  .home-page > .work-note {
+    display: block;
+    min-height: 0;
+    margin-top: 23px;
+    margin-bottom: 36px;
+    padding: 29px 26px;
+    border-radius: 23px;
+  }
+  .home-page > .work-note h2 {
+    font-size: 38px;
+    line-height: 1.1;
+  }
+  .home-page > .work-note p {
+    font-size: 19px;
+    max-width: 300px;
+  }
+  .home-page > .work-note .button {
+    margin-top: 24px;
+    padding: 15px 20px;
+    font-size: 17px;
+  }
+  .home-page .work-mascot {
+    right: -10px;
+    bottom: -28px;
+    width: 180px;
+    height: 160px;
+  }
+  .email {
+    padding: 20px;
+  }
+  .contact-grid article h2 {
+    font-size: 26px;
+  }
+  footer {
+    padding-top: 20px;
+    gap: 21px;
+  }
+  footer .wordmark {
+    font-size: 28px;
+  }
+  footer > a {
+    font-size: 16px;
+  }
+}
