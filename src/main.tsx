@@ -232,22 +232,16 @@ function Home() {
         </div>
       </section>
       <section className="work-note">
-        <img
-          className="work-mascot"
-          src={asset("logo.png")}
-          alt=""
-          aria-hidden="true"
-        />
         <div>
           <h2>
-            Let’s make
+            Work
             <br />
-            something good.
+            with me.
           </h2>
-          <p>Vocals, lyrics, production. Tell me what you’re working on.</p>
+          <p>Vocals. Lyrics. Production.</p>
         </div>
         <Link className="button" to="/commissions/">
-          Work with me ↗
+          Commissions & contact ↗
         </Link>
       </section>
     </>
